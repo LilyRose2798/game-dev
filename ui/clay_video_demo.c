@@ -242,7 +242,8 @@ Clay_RenderCommandArray ClayVideoDemo_CreateLayout(ClayVideoDemo_Data *data) {
                     .childGap = 16,
                     .padding = CLAY_PADDING_ALL(16),
                     .sizing = layoutExpand
-                }
+                },
+                .cornerRadius = CLAY_CORNER_RADIUS(8)
             }) {
                 Document selectedDocument = documents.documents[data->selectedDocumentIndex];
                 CLAY_TEXT(selectedDocument.title, CLAY_TEXT_CONFIG({

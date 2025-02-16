@@ -7,7 +7,8 @@
 #define CLAY_IMPLEMENTATION
 #include "clay/clay.h"
 #include "clay/clay_renderer_SDL3.c"
-#include "clay/clay_video_demo.c"
+
+#include "ui/clay_video_demo.c"
 
 #include <flecs.h>
 
