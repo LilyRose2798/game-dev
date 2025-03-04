@@ -5,8 +5,8 @@
 #include <SDL3_ttf/SDL_ttf.h>
 
 #define CLAY_IMPLEMENTATION
-#include "clay/clay.h"
-#include "clay/clay_renderer_SDL3.c"
+#include <clay/clay.h>
+#include <clay/clay_renderer_SDL3.c>
 
 #include "ui/clay_video_demo.c"
 

@@ -75,6 +75,7 @@ else()
     message(STATUS "Unsupported platform")
 endif()
 
+target_include_directories(${PROJECT_NAME} PRIVATE "vendor")
 target_link_libraries(${PROJECT_NAME} PRIVATE
 	SDL3::SDL3-static
 	SDL3_ttf::SDL3_ttf-static
