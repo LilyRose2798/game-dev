@@ -31,7 +31,7 @@ set_property(DIRECTORY "${sdl_SOURCE_DIR}" PROPERTY EXCLUDE_FROM_ALL TRUE)
 FetchContent_Declare(
 	SDL_ttf
 	GIT_REPOSITORY https://github.com/libsdl-org/SDL_ttf.git
-	GIT_TAG preview-3.1.0 # Switch from preview to release when available
+	GIT_TAG release-3.2.0
 	GIT_SHALLOW TRUE
 	GIT_PROGRESS TRUE
 )
@@ -42,7 +42,7 @@ set_property(DIRECTORY "${sdl_ttf_SOURCE_DIR}" PROPERTY EXCLUDE_FROM_ALL TRUE)
 FetchContent_Declare(
 	SDL_image
 	GIT_REPOSITORY "https://github.com/libsdl-org/SDL_image.git"
-	GIT_TAG release-3.2.0
+	GIT_TAG release-3.2.4
 	GIT_SHALLOW TRUE
 	GIT_PROGRESS TRUE
 )
@@ -53,7 +53,7 @@ set_property(DIRECTORY "${SDL_image_SOURCE_DIR}" PROPERTY EXCLUDE_FROM_ALL TRUE)
 FetchContent_Declare(
 	flecs
 	GIT_REPOSITORY "https://github.com/SanderMertens/flecs.git"
-	GIT_TAG master
+	GIT_TAG v4.0.4
 	GIT_SHALLOW TRUE
 	GIT_PROGRESS TRUE
 )
