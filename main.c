@@ -101,7 +101,6 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[]) {
     SDL_GetWindowSize(state->window, &width, &height);
     Clay_Initialize(clayMemory, (Clay_Dimensions) { (float) width, (float) height }, (Clay_ErrorHandler) { HandleClayErrors });
     Clay_SetMeasureTextFunction(SDL_MeasureText, state->rendererData.fonts);
-    Clay_SetDebugModeEnabled(true);
 
     state->demoData = ClayVideoDemo_Initialize();
 
@@ -151,6 +150,10 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event) {
                     ecs_world_t *world = state->world;
                     ecs_entity_t e = ecs_new(world);
                     SDL_Log("Spawned unnamed entity");
+                    break;
+                }
+                case SDL_SCANCODE_F3: {
+                    Clay_SetDebugModeEnabled(!Clay_IsDebugModeEnabled()); // toggle debug mode
                     break;
                 }
             }
