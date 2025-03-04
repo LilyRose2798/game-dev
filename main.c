@@ -55,11 +55,19 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[]) {
     }
     *appstate = state;
 
-    if (!SDL_CreateWindowAndRenderer("Game Dev", 1280, 960, 0, &state->window, &state->rendererData.renderer)) {
-        SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Failed to create window and renderer: %s", SDL_GetError());
+    state->window = SDL_CreateWindow("Game Dev", 1280, 960, SDL_WINDOW_RESIZABLE);
+    if (!state->window) {
+        SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Failed to create window: %s", SDL_GetError());
         return SDL_APP_FAILURE;
     }
-    SDL_SetWindowResizable(state->window, true);
+
+    state->rendererData.renderer = SDL_CreateRenderer(state->window, NULL);
+    if (!state->rendererData.renderer) {
+        SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Failed to create renderer: %s", SDL_GetError());
+        return SDL_APP_FAILURE;
+    }
+
+    SDL_SetRenderDrawBlendMode(state->rendererData.renderer, SDL_BLENDMODE_BLEND);
 
     state->rendererData.textEngine = TTF_CreateRendererTextEngine(state->rendererData.renderer);
     if (!state->rendererData.textEngine) {
