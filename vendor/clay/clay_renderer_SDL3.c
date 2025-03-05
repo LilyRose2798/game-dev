@@ -34,12 +34,10 @@ void SDL_Clay_RenderClayCommands(Clay_SDL3RendererData *rendererData, Clay_Rende
                         .h = bounding_box.height,
                 };
                 SDL_SetRenderClipRect(rendererData->renderer, &currentClippingRectangle);
-                break;
-            }
+            } break;
             case CLAY_RENDER_COMMAND_TYPE_SCISSOR_END: {
                 SDL_SetRenderClipRect(rendererData->renderer, NULL);
-                break;
-            }
+            } break;
             case CLAY_RENDER_COMMAND_TYPE_IMAGE: {
                 SDL_Surface *image = (SDL_Surface *)rcmd->renderData.image.imageData;
                 SDL_Texture *texture = SDL_CreateTextureFromSurface(rendererData->renderer, image);
@@ -51,8 +49,7 @@ void SDL_Clay_RenderClayCommands(Clay_SDL3RendererData *rendererData, Clay_Rende
                 };
                 SDL_RenderTexture(rendererData->renderer, texture, NULL, &dest);
                 SDL_DestroyTexture(texture);
-                break;
-            }
+            } break;
             default:
                 SDL_Log("Unknown render command type: %d", rcmd->commandType);
         }
