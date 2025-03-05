@@ -75,7 +75,13 @@ else()
     message(STATUS "Unsupported platform")
 endif()
 
-target_include_directories(${PROJECT_NAME} PRIVATE "vendor")
+target_include_directories(${PROJECT_NAME} PRIVATE vendor)
+target_sources(${PROJECT_NAME} PRIVATE "vendor/SDL3_gfx/SDL3_framerate.c")
+target_sources(${PROJECT_NAME} PRIVATE "vendor/SDL3_gfx/SDL3_gfxPrimitives.c")
+target_sources(${PROJECT_NAME} PRIVATE "vendor/SDL3_gfx/SDL3_imageFilter.c")
+target_sources(${PROJECT_NAME} PRIVATE "vendor/SDL3_gfx/SDL3_rotozoom.c")
+target_sources(${PROJECT_NAME} PRIVATE "vendor/clay/clay_renderer_SDL3.c")
+
 target_link_libraries(${PROJECT_NAME} PRIVATE
 	SDL3::SDL3-static
 	SDL3_ttf::SDL3_ttf-static
