@@ -1,5 +1,9 @@
 #include "clay_renderer_SDL3.h"
 
+void SDL_Clay_HandleErrors(Clay_ErrorData errorData) {
+    SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Clay Error: %s", errorData.errorText.chars);
+}
+
 void SDL_Clay_RenderClayCommands(Clay_SDL3RendererData *rendererData, Clay_RenderCommandArray *rcommands) {
     for (size_t i = 0; i < rcommands->length; i++) {
         Clay_RenderCommand *rcmd = Clay_RenderCommandArray_Get(rcommands, i);
