@@ -20,7 +20,7 @@ set(BUILD_SHARED_LIBS OFF CACHE INTERNAL "Do not build shared libraries")
 FetchContent_Declare(
 	SDL
 	GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
-	GIT_TAG release-3.2.6
+	GIT_TAG release-3.2.8
 	GIT_SHALLOW TRUE
 	GIT_PROGRESS TRUE
 )
